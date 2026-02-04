@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: white;
+  overflow: hidden;
+}
+
+/* PAGES */
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden { display: none; }
+
+/* TEXT */
+.title {
+  font-family: 'Pacifico', cursive;
+  font-size: 42px;
+  color: #ff9fc4;
+  text-align: center;
+  line-height: 1.15;
+  margin: 14px 0;
+  z-index: 5;
+
+  /* WHITE outline + soft shadow */
+  text-shadow:
+    -2px -2px white,
+     2px -2px white,
+    -2px  2px white,
+     2px  2px white,
+     0px  3px 4px rgba(255, 143, 179, 0.35);
+}
+
+.win-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 30px;
+  color: #ff9fc4;
+  text-align: center;
+  margin-bottom: 18px;
+  z-index: 5;
+
+  text-shadow:
+    -2px -2px white,
+     2px -2px white,
+    -2px  2px white,
+     2px  2px white,
+     0px  3px 4px rgba(255, 143, 179, 0.35);
+}
+
+/* IMAGES */
+.main-img {
+  width: 270px; /* slightly larger */
+  margin-bottom: 10px;
+  z-index: 4;
+}
+
+.ticket-img {
+  width: 290px;
+  z-index: 4;
+}
+
+/* SCATTERED CUTOUTS */
+.doodle {
+  position: absolute;
+  width: 78px;
+  z-index: 1;
+}
+
+/* BUTTONS */
+.buttons {
+  margin-top: 18px;
+  display: flex;
+  gap: 18px;
+  z-index: 6;
+}
+
+button {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 18px;
+  padding: 10px 28px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ffc0d6;
+}
+
+.no {
+  background: #f2f2f2;
+  position: relative;
+}
+
+/* CONFETTI */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  opacity: 0.9;
+  animation: fall 3.5s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+<div class="page" id="page1">
+
+  <!-- scattered images (moved farther from calendar) -->
+  <img src="flower.jpg" class="doodle" style="top:4%; left:4%; transform:rotate(-14deg);">
+  <img src="girl.jpg" class="doodle" style="top:6%; right:4%; transform:rotate(10deg);">
+  <img src="sender.jpg" class="doodle" style="bottom:10%; left:6%; transform:rotate(8deg);">
+  <img src="twohearts.jpg" class="doodle" style="bottom:8%; right:6%; transform:rotate(-12deg);">
+  <img src="kiss.jpg" class="doodle" style="top:55%; left:2%; transform:rotate(18deg);">
+
+  <img src="calendar.jpg" class="main-img">
+
+  <div class="title">
+    Will you be my Valentine?
+  </div>
+
+  <div class="buttons">
+    <button class="yes" onclick="goYes()">Yes</button>
+    <button class="no" onmouseover="runAway(this)">No</button>
+  </div>
+</div>
+
+<!-- SECOND PAGE -->
+<div class="page hidden" id="page2">
+  <div class="win-text">
+    Because you said yes,<br>
+    you won free tickets!
+  </div>
+
+  <img src="tickets.jpg" class="ticket-img">
+</div>
+
+<script>
+function goYes() {
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+  launchConfetti();
+}
+
+function runAway(btn) {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function launchConfetti() {
+  for (let i = 0; i < 100; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDelay = Math.random() * 2 + "s";
+    c.style.background =
+      ["#ffb6c1","#ffc0d6","#ff8fb3","#ffd1e6"]
+      [Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+</body>
+</html>
